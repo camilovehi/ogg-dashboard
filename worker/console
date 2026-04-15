@@ -1,0 +1,148 @@
+#!/bin/bash
+
+CONFIG="config/config.json"
+MASTER_KEY="${CRED_PASSWORD}"
+
+encrypt() {
+  echo -n "$1" | openssl enc -aes-256-cbc -a -salt -pass pass:$MASTER_KEY 2>/dev/null
+}
+
+validate_key() {
+  if [ -z "$MASTER_KEY" ]; then
+    echo "❌ ERROR: Debes exportar CRED_PASSWORD"
+    exit 1
+  fi
+}
+
+init_config() {
+  # si no existe → crear
+  if [ ! -f "$CONFIG" ]; then
+    echo "⚠ No existe config.json, creando inicial..."
+    mkdir -p config
+    echo '{"consoles":[]}' > "$CONFIG"
+    return
+  fi
+
+  # validar JSON válido
+  if ! jq empty "$CONFIG" >/dev/null 2>&1; then
+    echo "❌ ERROR: config.json está corrupto"
+    echo "👉 Revísalo o restaura backup"
+    exit 1
+  fi
+
+  # 🔥 normalizar estructura (elimina basura vieja)
+  tmp=$(mktemp)
+
+  jq '{consoles: (.consoles // [])}' "$CONFIG" > "$tmp" 2>/dev/null \
+    && mv "$tmp" "$CONFIG" \
+    || {
+      echo "❌ ERROR: no se pudo normalizar config.json"
+      exit 1
+    }
+}
+
+add_console() {
+  NAME=$1
+  HOST=$2
+  USER=$3
+  PASS=$4
+
+  if [ -z "$NAME" ] || [ -z "$HOST" ] || [ -z "$USER" ] || [ -z "$PASS" ]; then
+    echo "❌ Uso: ./console add NAME HOST USER PASS"
+    exit 1
+  fi
+
+  exists=$(jq --arg n "$NAME" '.consoles[]? | select(.name==$n)' "$CONFIG")
+
+  if [ -n "$exists" ]; then
+    echo "❌ Consola $NAME ya existe"
+    exit 1
+  fi
+
+  PASS_ENC=$(encrypt "$PASS")
+
+  tmp=$(mktemp)
+
+  jq --arg n "$NAME" --arg h "$HOST" --arg u "$USER" --arg p "$PASS_ENC" \
+    '.consoles += [{"name":$n,"host":$h,"user":$u,"pass_enc":$p}]' \
+    "$CONFIG" > "$tmp" && mv "$tmp" "$CONFIG"
+
+  echo "✔ Consola $NAME agregada"
+}
+
+update_console() {
+  NAME=$1
+  USER=$2
+  PASS=$3
+
+  if [ -z "$NAME" ] || [ -z "$USER" ] || [ -z "$PASS" ]; then
+    echo "❌ Uso: ./console update NAME USER PASS"
+    exit 1
+  fi
+
+  exists=$(jq --arg n "$NAME" '.consoles[]? | select(.name==$n)' "$CONFIG")
+
+  if [ -z "$exists" ]; then
+    echo "❌ Consola $NAME no existe"
+    exit 1
+  fi
+
+  PASS_ENC=$(encrypt "$PASS")
+
+  tmp=$(mktemp)
+
+  jq --arg n "$NAME" --arg u "$USER" --arg p "$PASS_ENC" \
+    '.consoles |= map(if .name == $n then .user=$u | .pass_enc=$p else . end)' \
+    "$CONFIG" > "$tmp" && mv "$tmp" "$CONFIG"
+
+  echo "✔ Consola $NAME actualizada"
+}
+
+delete_console() {
+  NAME=$1
+
+  if [ -z "$NAME" ]; then
+    echo "❌ Uso: ./console delete NAME"
+    exit 1
+  fi
+
+  tmp=$(mktemp)
+
+  jq --arg n "$NAME" \
+    '.consoles = [.consoles[]? | select(.name != $n)]' \
+    "$CONFIG" > "$tmp" && mv "$tmp" "$CONFIG"
+
+  echo "✔ Consola $NAME eliminada"
+}
+
+list_console() {
+  count=$(jq '.consoles | length' "$CONFIG")
+
+  if [ "$count" -eq 0 ]; then
+    echo "⚠ No hay consolas configuradas"
+    return
+  fi
+
+  jq -r '.consoles[] | "\(.name) | \(.host) | \(.user) | ******"' "$CONFIG"
+}
+
+# =========================
+# MAIN
+# =========================
+
+validate_key
+init_config
+
+case "$1" in
+  add) add_console "$2" "$3" "$4" "$5" ;;
+  update) update_console "$2" "$3" "$4" ;;
+  delete) delete_console "$2" ;;
+  list) list_console ;;
+  *)
+    echo "Uso:"
+    echo "./console add NAME HOST USER PASS"
+    echo "./console update NAME USER PASS"
+    echo "./console delete NAME"
+    echo "./console list"
+    ;;
+esac

@@ -1,0 +1,110 @@
+[
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEAX01",
+    "status": "running",
+    "lag": "0d 00:44:13"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEAX02",
+    "status": "running",
+    "lag": "0d 01:19:11"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEAX03",
+    "status": "running",
+    "lag": "0d 00:39:10"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEAX04",
+    "status": "running",
+    "lag": "0d 00:56:05"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEAX05",
+    "status": "running",
+    "lag": "0d 00:06:07"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEAX06",
+    "status": "running",
+    "lag": "0d 00:29:22"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEAX07",
+    "status": "running",
+    "lag": "0d 01:14:56"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEAX08",
+    "status": "running",
+    "lag": "0d 01:10:38"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEAX09",
+    "status": "running",
+    "lag": "0d 00:18:55"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GERS01",
+    "status": "running",
+    "lag": "0d 00:30:31"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GERS02",
+    "status": "running",
+    "lag": "0d 00:10:11"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GERS03",
+    "status": "running",
+    "lag": "0d 00:25:52"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GERS04",
+    "status": "running",
+    "lag": "0d 00:38:35"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GERS05",
+    "status": "running",
+    "lag": "0d 00:46:24"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GERS06",
+    "status": "running",
+    "lag": "0d 00:05:35"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GERS07",
+    "status": "running",
+    "lag": "0d 00:09:04"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GERS08",
+    "status": "running",
+    "lag": "0d 00:38:45"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GERS09",
+    "status": "running",
+    "lag": "0d 00:29:17"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "consoles": [
+    {
+      "name": "OGG1",
+      "host": "192.168.0.11:8443",
+      "user": "user2",
+      "pass_enc": "U2FsdGVkX1+1wdkGit8RNRsfVmVYwE/GuEcepp8PUVo="
+    },
+    {
+      "name": "OGG2",
+      "host": "192.168.0.158:8443",
+      "user": "user1",
+      "pass_enc": "U2FsdGVkX1+9kAVp6NBLssGsctoRzj8pr6Z2rtpnYZY="
+    }
+  ]
+}

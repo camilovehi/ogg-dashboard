@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+
+  web:
+    image: nginx:latest
+    container_name: ogg-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+      - ./data:/usr/share/nginx/html/data:ro
+
+  worker:
+    build: ./worker
+    container_name: ogg-worker
+    restart: unless-stopped
+    environment:
+      CRED_PASSWORD: "123456"
+    volumes:
+      - ./data:/data
+      - ./config:/config

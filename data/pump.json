@@ -1,0 +1,110 @@
+[
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEPAX01",
+    "status": "running",
+    "lag": "0d 00:07:05"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEPAX02",
+    "status": "running",
+    "lag": "0d 01:20:38"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEPAX03",
+    "status": "running",
+    "lag": "0d 00:05:46"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEPAX04",
+    "status": "running",
+    "lag": "0d 00:20:58"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEPAX05",
+    "status": "running",
+    "lag": "0d 00:58:38"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEPAX06",
+    "status": "running",
+    "lag": "0d 01:16:14"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEPAX07",
+    "status": "running",
+    "lag": "0d 00:05:12"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEPAX08",
+    "status": "running",
+    "lag": "0d 00:01:20"
+  },
+  {
+    "ip": "192.168.0.11:8443",
+    "process": "GEPAX09",
+    "status": "running",
+    "lag": "0d 00:03:24"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GEPRS01",
+    "status": "abended",
+    "lag": "0d 00:28:41"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GEPRS02",
+    "status": "running",
+    "lag": "0d 00:24:09"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GEPRS03",
+    "status": "abended",
+    "lag": "0d 00:32:37"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GEPRS04",
+    "status": "stopped",
+    "lag": "0d 00:08:26"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GEPRS05",
+    "status": "abended",
+    "lag": "0d 00:48:43"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GEPRS06",
+    "status": "stopped",
+    "lag": "0d 00:01:23"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GEPRS07",
+    "status": "running",
+    "lag": "0d 00:46:04"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GEPRS08",
+    "status": "stopped",
+    "lag": "0d 00:27:20"
+  },
+  {
+    "ip": "192.168.0.158:8443",
+    "process": "GEPRS09",
+    "status": "abended",
+    "lag": "0d 00:10:52"
+  }
+]

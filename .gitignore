@@ -1,0 +1,8 @@
+# runtime data
+data/*.json
+
+# logs
+*.log
+
+# secretos
+config/config.json

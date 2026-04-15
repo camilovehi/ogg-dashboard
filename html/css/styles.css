@@ -1,0 +1,146 @@
+/* =========================
+   BASE
+========================= */
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* =========================
+   GRID PRINCIPAL
+========================= */
+
+.main-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* =========================
+   SECCIONES / CARDS
+========================= */
+
+.section {
+  background: #020617;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #1e293b;
+}
+
+/* =========================
+   HEADER COLAPSABLE
+========================= */
+
+.header {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 12px;
+  background: #1e293b;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.header:hover {
+  background: #334155;
+  transform: scale(1.01);
+}
+
+/* Estados del header */
+.header.ok {
+  background: #14532d;
+}
+
+.header.warn {
+  background: #713f12;
+}
+
+.header.crit {
+  background: #7f1d1d;
+}
+
+/* =========================
+   TABLAS
+========================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  padding: 6px;
+  color: #94a3b8;
+  border-bottom: 1px solid #334155;
+}
+
+td {
+  padding: 6px;
+  border-bottom: 1px solid #1e293b;
+}
+
+/* =========================
+   ESTADOS FILA
+========================= */
+
+.ok {
+  border-left: 5px solid #22c55e;
+}
+
+.warn {
+  border-left: 5px solid #facc15;
+}
+
+.crit {
+  border-left: 5px solid #ef4444;
+  font-weight: bold;
+}
+
+/* mejoras visuales por estado */
+.ok td {
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.warn td {
+  background: rgba(250, 204, 21, 0.05);
+}
+
+.crit td {
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* =========================
+   COLAPSABLE
+========================= */
+
+.table-container {
+  display: none;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.section.open .table-container {
+  display: block;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
